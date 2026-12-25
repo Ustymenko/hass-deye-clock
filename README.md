@@ -48,8 +48,9 @@ simply no longer corrected, and a repair issue tells you so.
 
 ## Installation
 
-1. In HACS, add `https://github.com/Ustymenko/hass-deye-clock` as a custom
-   repository of the type *Integration*, and download **Deye Clock**. Or copy
+1. In the Marketplace of Home Assistant (or in HACS on older versions), add
+   `https://github.com/Ustymenko/hass-deye-clock` as a custom repository of the
+   type *Integration*, and install **Deye Clock**. Or copy
    `custom_components/deye_clock` into your `config/custom_components` folder.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & services → Add integration → Deye Clock** and

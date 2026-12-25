@@ -45,8 +45,9 @@ Deye Local не має відкритого інтерфейсу для інши
 
 ## Встановлення
 
-1. У HACS додайте `https://github.com/Ustymenko/hass-deye-clock` як власний
-   репозиторій типу *Integration* і завантажте **Deye Clock**. Або скопіюйте
+1. У Marketplace в Home Assistant (у старіших версіях це HACS) додайте
+   `https://github.com/Ustymenko/hass-deye-clock` як власний репозиторій типу
+   *Інтеграція* і встановіть **Deye Clock**. Або скопіюйте
    `custom_components/deye_clock` у теку `config/custom_components`.
 2. Перезапустіть Home Assistant.
 3. Відкрийте **Налаштування → Пристрої та сервіси → Додати інтеграцію → Deye
