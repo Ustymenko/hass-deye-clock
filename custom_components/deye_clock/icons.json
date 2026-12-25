@@ -1,0 +1,6 @@
+{
+  "entity": {
+    "button": { "sync_clock": { "default": "mdi:clock-check-outline" } },
+    "sensor": { "clock_difference": { "default": "mdi:clock-alert-outline" } }
+  }
+}

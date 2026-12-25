@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Deye Clock",
+        "description": "Keeps the inverter clock in step with Home Assistant. Only the clock is written, no other setting.",
+        "data": {
+          "source_entry": "Inverter in Deye Local"
+        }
+      }
+    },
+    "abort": {
+      "no_inverter": "Set up your inverter in Deye Local first.",
+      "already_configured": "The clock of every Deye Local inverter is already looked after."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "time": "Daily check at",
+          "max_drift": "Allowed difference"
+        },
+        "data_description": {
+          "time": "The clock is also checked after a restart and right after the switch to or from daylight saving time.",
+          "max_drift": "The clock is corrected only when it is off by more than this."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "sync_clock": {
+        "name": "Sync clock"
+      }
+    },
+    "sensor": {
+      "clock_difference": {
+        "name": "Clock difference",
+        "state_attributes": {
+          "found": {
+            "name": "Found at last check"
+          },
+          "last_checked": {
+            "name": "Last checked"
+          },
+          "last_set": {
+            "name": "Last set"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Deye Local is not running for this inverter."
+    },
+    "no_clock": {
+      "message": "Deye Local does not know where this model keeps its clock."
+    },
+    "unreadable": {
+      "message": "The inverter clock could not be read reliably."
+    },
+    "too_far": {
+      "message": "The inverter clock is off by {difference} s. That is too much to correct automatically: check the time on the inverter and in Home Assistant."
+    },
+    "near_midnight": {
+      "message": "The clock is not changed within 15 minutes of midnight. Try again later."
+    },
+    "not_accepted": {
+      "message": "The inverter did not take the new time, it is still off by {difference} s."
+    },
+    "no_connection": {
+      "message": "No connection to the inverter: {error}"
+    },
+    "source_removed": {
+      "message": "The Deye Local entry of this inverter was removed."
+    },
+    "incompatible": {
+      "message": "This version of Deye Local does not work with Deye Clock: {error}"
+    }
+  },
+  "issues": {
+    "sync_failed": {
+      "title": "The inverter clock could not be checked",
+      "description": "Home Assistant tried for an hour without success. Last error: {error}\n\nThe next try is the daily check. You can also press the \"Sync clock\" button on the inverter's device page."
+    }
+  }
+}

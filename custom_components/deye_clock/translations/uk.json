@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Deye Clock",
+        "description": "Звіряє годинник інвертора з часом Home Assistant. Записується лише час, інших налаштувань не змінює.",
+        "data": {
+          "source_entry": "Інвертор у Deye Local"
+        }
+      }
+    },
+    "abort": {
+      "no_inverter": "Спершу додайте інвертор у Deye Local.",
+      "already_configured": "Годинники всіх інверторів із Deye Local уже звіряються."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "time": "Щоденна звірка о",
+          "max_drift": "Допустима різниця"
+        },
+        "data_description": {
+          "time": "Годинник також звіряється після перезапуску й одразу після переходу на літній або зимовий час.",
+          "max_drift": "Час виправляється, лише якщо різниця більша за цю."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "sync_clock": {
+        "name": "Звірити годинник"
+      }
+    },
+    "sensor": {
+      "clock_difference": {
+        "name": "Різниця годинника",
+        "state_attributes": {
+          "found": {
+            "name": "Різниця під час звірки"
+          },
+          "last_checked": {
+            "name": "Остання звірка"
+          },
+          "last_set": {
+            "name": "Останнє виправлення"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Deye Local для цього інвертора не працює."
+    },
+    "no_clock": {
+      "message": "Deye Local не знає, де ця модель зберігає час."
+    },
+    "unreadable": {
+      "message": "Не вдалося надійно прочитати час інвертора."
+    },
+    "too_far": {
+      "message": "Годинник інвертора розходиться на {difference} с. Це забагато для автоматичного виправлення: перевірте час на інверторі та в Home Assistant."
+    },
+    "near_midnight": {
+      "message": "За 15 хвилин до і після півночі час не змінюється. Спробуйте пізніше."
+    },
+    "not_accepted": {
+      "message": "Інвертор не прийняв новий час, різниця досі {difference} с."
+    },
+    "no_connection": {
+      "message": "Немає зв'язку з інвертором: {error}"
+    },
+    "source_removed": {
+      "message": "Запис цього інвертора в Deye Local видалено."
+    },
+    "incompatible": {
+      "message": "Ця версія Deye Local не сумісна з Deye Clock: {error}"
+    }
+  },
+  "issues": {
+    "sync_failed": {
+      "title": "Не вдалося звірити годинник інвертора",
+      "description": "Home Assistant пробував годину, але безуспішно. Остання помилка: {error}\n\nНаступна спроба буде під час щоденної звірки. Можна також натиснути «Звірити годинник» на сторінці інвертора."
+    }
+  }
+}
