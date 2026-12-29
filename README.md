@@ -25,6 +25,16 @@ It adds two entities to the inverter's device page:
 | Clock difference | Inverter time minus Home Assistant time, at the last check |
 | Sync clock | Checks the clock now |
 
+## Time zone
+
+The inverter is set to the local time of Home Assistant, so the time zone under
+**Settings → System → General** has to be right. Where the clocks do not change,
+there is no switch to follow and only the daily check is left.
+
+If you keep the inverter on standard time all year while your time zone has
+daylight saving time, do not use this integration: in summer it moves the
+inverter clock one hour ahead. This cannot be turned off.
+
 ## Safety
 
 - It writes the three clock registers and nothing else.

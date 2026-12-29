@@ -142,6 +142,26 @@ async def test_daylight_saving(hass, source, clock_entry, freezer, before, after
     assert abs(transport.off) <= 1
 
 
+@pytest.mark.parametrize("day", ["2027-03-28", "2027-10-31"])
+async def test_zone_without_daylight_saving(hass, source, clock_entry, freezer, day):
+    """Where the clocks never change, only the daily check is left."""
+    await hass.config.async_set_time_zone("Asia/Tashkent")  # UTC+5 all year
+    freezer.move_to(f"{day}T00:00:00+00:00")
+    await setup(hass, clock_entry)
+    await tick(hass, freezer, timedelta(minutes=3))
+    transport = source.runtime_data.transport
+    transport.off = -40
+    before = transport.reads
+    # The moment the clocks change in Europe.
+    await tick(hass, freezer, f"{day}T00:59:00+00:00")
+    await tick(hass, freezer, f"{day}T01:00:00+00:00")
+    assert transport.reads == before
+    # 10:10 in Tashkent.
+    await tick(hass, freezer, f"{day}T05:10:00+00:00")
+    assert len(transport.writes) == 1
+    assert abs(transport.off) <= 1
+
+
 async def test_retries_then_reports_then_clears(hass, source, clock_entry, freezer):
     freezer.move_to("2026-12-25T06:00:00+00:00")
     transport = source.runtime_data.transport
