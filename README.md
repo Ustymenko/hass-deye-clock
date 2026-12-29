@@ -35,6 +35,15 @@ If you keep the inverter on standard time all year while your time zone has
 daylight saving time, do not use this integration: in summer it moves the
 inverter clock one hour ahead. This cannot be turned off.
 
+## Time sync from the Deye cloud
+
+An inverter with a data logger that is online can also get its time from the Deye
+cloud. The option is on the inverter's screen under **Basic Setting → Time
+Syncs**; the name can differ between models. It is best to turn it off, so that
+only one side sets the clock. If you leave it on, check the time zone of your
+plant in the Deye app: with a wrong one the cloud could move the clock, and it
+would stay wrong until the next check.
+
 ## Safety
 
 - It writes the three clock registers and nothing else.
